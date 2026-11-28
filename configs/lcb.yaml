@@ -1,0 +1,10 @@
+# Contamination check (DESIGN.md #18): LiveCodeBench function-style (LeetCode) problems released after
+# Qwen3.5-0.8B-Base. STOPPED 2026-11-27: no qualifying problems exist (see finding). Nothing was run on GPU.
+model_release_date: 2026-02-28      # HF Hub Qwen/Qwen3.5-0.8B-Base createdAt 2026-02-28T23:57:45Z; first commit "initial commit" 0abaa91b
+dataset: livecodebench/code_generation_lite
+dataset_revision: 0fe84c3912ea0c4d4a78037083943e8f0c4dd505   # lastModified 2025-06-05, newest file test6.jsonl
+# Finding: latest contest_date in the newest official release (test6.jsonl) is 2025-04-06, 11 months before the
+# model's release. Problems after 2026-02-28: 0 (LeetCode 0, AtCoder 0). Other livecodebench/* datasets are
+# older (2024). Newer LCB-named sets on the Hub are third-party mirrors/derivatives, not substituted.
+# test6.jsonl counts by month (platform: count): 2025-01 atcoder 30, leetcode 14; 2025-02 atcoder 31, leetcode 20;
+# 2025-03 atcoder 41, leetcode 27; 2025-04 atcoder 10, leetcode 2.

@@ -1,0 +1,20 @@
+# SMOKE TEST of the WSP harness only (not a result). Same as wsp.yaml except passes and max_turns.
+# The driver refuses to start while any value is null.
+passes: 2                 # smoke test only: 2 forward passes
+model: base               # Qwen3.5-0.8B-Base @ dc7cdfe (src/wsp_modal.py)
+model_desc: "Qwen3.5-0.8B-Base (a pretrained base model with no instruction tuning)"
+agent_model: claude-opus-5-5   # the editor: Opus 5.5 via claude -p on the Max plan
+effort: max               # XLRA's flag (DESIGN.md #14: same claude -p flags)
+handoff_every: 0          # XLRA default: restart only at max_context
+max_context: 400000       # XLRA default
+max_turns: 15             # smoke test only: <= 15 turns
+max_code_runs: 300        # XLRA default
+kernel_seconds: 900       # XLRA default
+kernel_memory_gb: 20      # XLRA default (enforced as the kernel's address-space limit)
+max_output_tokens: 128000 # XLRA default (only used to word a cut-off note)
+temperature: 0.2          # DESIGN.md #4 (arm-1 sampling)
+max_new: 1024             # DESIGN.md #5
+gpu: H100                 # Modal GPU type
+gpu_memory: 0.45          # vLLM's share of the GPU; engineering setting, checked in the smoke test
+practice_volume_path: /practice/apps_call.jsonl   # src/practice.py output (DESIGN.md #15)
+limit_release_minutes: 30 # stop the sandbox during usage-limit waits longer than this (XLRA: gpu_idle_minutes 30)

@@ -1,0 +1,13 @@
+# WSP practice set (DESIGN.md #15).
+# APPS call-based problems only (input_output has fn_name), all splits, decontaminated.
+apps_repo: codeparrot/apps
+apps_revision: 21e74ddf8de1a21436da12e3e653065c5213e9d1
+apps_files: [train.jsonl, test.jsonl]
+ngram: 13                 # same rule as the earlier NCM data pipeline (whitespace-only tokens dropped first)
+tokenizer: Qwen/Qwen3.5-0.8B-Base
+max_tests: 10             # as XLRA's practice set
+min_tests: 3              # drop problems with fewer tests (weak feedback)
+max_io_bytes: 200000      # as XLRA's practice set
+max_reference_tries: 3    # solutions tried per problem; the first that passes its tests is the reference
+min_problems: 300         # below this, add KodCode (DESIGN.md #15)
+output_dir: /vol/practice

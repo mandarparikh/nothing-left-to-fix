@@ -1,0 +1,21 @@
+# XLRA add-on, options 2a/2c and option-3 grading under XLRA's own settings.
+# Values are XLRA's (eval/eval_gen.py, eval/evaluate.py at commit abeccb2) unless marked ours.
+model_dir: /vol/models/qwen3.5-0.8b-post   # Qwen/Qwen3.5-0.8B @ 2fc0636, sha256 matches XLRA's environment.json
+data:                                      # EvalPlus parquet files XLRA's prepare_code reads (download source not stated in their repo)
+  mbppplus: {repo: evalplus/mbppplus, revision: b2d74c91837c3f2a20c1299ae98133cbe7cfa077}
+  humanevalplus: {repo: evalplus/humanevalplus, revision: d32357cf319e50e9c8d8dab5ea876c72b0fd321b}
+samples: 4                 # XLRA SUITES["code"]
+temperature: 0.6           # XLRA eval_gen SAMPLING
+top_p: 0.95
+top_k: 20
+min_p: 0.0
+presence_penalty: 1.5      # XLRA's reported numbers (19.0% is at 1.5; 12.3% at 0)
+max_new_tokens: 32768      # XLRA MAX_NEW
+max_model_len_extra: 4096  # XLRA: max_model_len = MAX_NEW + 4096
+max_num_seqs: 256          # XLRA
+chunk: 512                 # XLRA CHUNK (answers appended chunk by chunk; restart skips what is done)
+func_timeout: 30           # XLRA FUNC_TIMEOUT for the held-out test scripts
+think_caps:                # option 2c (ours): XLRA sampling + presence 1.5, no Codex stops
+  cap4k: {think_tokens: 4096, answer_tokens: 2048}
+  cap8k: {think_tokens: 8192, answer_tokens: 2048}
+comparison: {resamples: 10000, interval: 0.95}   # pre-registered rule (docs/preregistration.md)

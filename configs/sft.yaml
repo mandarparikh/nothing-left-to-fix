@@ -1,0 +1,30 @@
+# Arm 3: SFT on docstring->body pairs. Fixed 2026-11-27 (DESIGN.md #11-13); details marked "default" are
+# standard library/engineering defaults.
+data:
+  source: /ncm/data/code_v2              # ncm-vol, read-only; GPT-2 token rows (prompt 512, body 256, pad 50257, eos 50256)
+  train_pairs: 500000                    # DESIGN #11
+  valid_pairs: 2000                      # held-out split, for validation loss only
+  subset_seed: 0                         # same 500k pairs for both seeds
+  roundtrip_check: 20000                 # pairs re-encoded with GPT-2 to prove decoding is exact
+  max_len: 1024                          # DESIGN #13; prompt+body in Qwen tokens
+  out: /vol/sft_data
+
+train:
+  method: full                           # DESIGN #12, full fine-tune, vision tower frozen (unused)
+  seeds: [1, 2]                          # DESIGN #13; seed changes data order only
+  epochs: 1                              # DESIGN #11
+  batch: 128                             # DESIGN #13, sequences per optimizer step
+  micro_batch: 16                        # memory only (grad accumulation 8); set by smoke test
+  lr: 1.0e-5                             # DESIGN #13
+  schedule: cosine                       # DESIGN #13, decays to 0
+  warmup_frac: 0.03                      # DESIGN #13
+  optimizer: adamw                       # DESIGN #13
+  betas: [0.9, 0.999]                    # default (torch)
+  weight_decay: 0.0                      # default for short fine-tunes; keeps the delta purely from the data
+  grad_clip: 1.0                         # default
+  precision: bf16_autocast_fp32_master   # DESIGN #13 (bf16 compute, fp32 weights and optimizer)
+  loss: body_only                        # DESIGN #13
+  eval_every: 500                        # steps; validation loss
+  ckpt_every: 250                        # steps; resume point (preemptible)
+  out: /vol/sft
+  wandb_project: code-wsp

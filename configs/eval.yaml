@@ -1,0 +1,24 @@
+# Grading settings for every arm, fixed 2026-11-27 before any results (DESIGN.md #4-10).
+benchmarks: [humaneval, mbpp]      # HumanEval+ (164) and MBPP+ (378), EvalPlus 0.3.1
+prompt_format: ncm                 # def line + docstring; MBPP+ prompt rebuilt from canonical signature (src/eval.py)
+samples: 10                        # DESIGN #4
+temperature: 0.2                   # DESIGN #4
+top_p: 1.0                         # plain temperature sampling, no nucleus cut
+max_new_tokens: 1024               # DESIGN #5
+seed: 0                            # sampling seed, fixed so a re-grade reproduces
+views: [raw, cut]                  # DESIGN #6; headline = cut (DESIGN #7)
+
+arms:
+  base:                            # arm 1
+    presence_penalty: 0.0
+    stop: []
+  fixes:                           # arm 2: same weights as arm 1
+    presence_penalty: 1.5          # DESIGN #8
+    stop: ["\ndef ", "\nclass ", "\nif ", "\nprint(", "\n#"]   # DESIGN #9
+  # arms 3-5 (sft, wsp, sft_wsp) use the `base` decoding settings on their own weights
+
+comparison:                        # DESIGN #10, pre-registered in docs/preregistration.md
+  test: paired_bootstrap
+  resamples: 10000
+  interval: 0.95
+  unit: problem                    # resample the 542 problems; each problem's score = mean over its samples

@@ -1,0 +1,47 @@
+# WSP editing runs with GPT-6 Astra as editor (add-on; copy of wsp.yaml otherwise). (arm 4; arm 5 with model: <SFT checkpoint folder on code-wsp-vol>). DESIGN.md #14-16.
+# The driver refuses to start while any value is null.
+passes: 20                # DESIGN.md #16 (XLRA: 10-24 per run)
+model: base               # Qwen3.5-0.8B-Base @ dc7cdfe (src/wsp_modal.py)
+model_desc: "Qwen3.5-0.8B-Base (a pretrained base model with no instruction tuning)"
+agent_model: gpt-6-astra      # the editor: GPT-6 Astra via Codex CLI (codex exec), API key
+effort: max               # highest without delegation ("ultra" adds task-delegation tools); Codex catalog
+handoff_every: 0          # XLRA default: restart only at max_context
+max_context: 400000       # XLRA default
+max_turns: 1000           # XLRA default
+max_code_runs: 300        # XLRA default
+kernel_seconds: 900       # XLRA default
+kernel_memory_gb: 20      # XLRA default (enforced as the kernel's address-space limit)
+max_output_tokens: 128000 # XLRA default (only used to word a cut-off note)
+temperature: 0.2          # DESIGN.md #4 (arm-1 sampling)
+max_new: 1024             # DESIGN.md #5
+gpu: H100                 # Modal GPU type
+gpu_memory: 0.45          # vLLM's share of the GPU; engineering setting, checked in the smoke test
+practice_volume_path: /practice/apps_call.jsonl   # src/practice.py output (DESIGN.md #15)
+limit_release_minutes: 30 # stop the sandbox during usage-limit waits longer than this (XLRA: gpu_idle_minutes 30)
+
+# ---- API-editor add-on (same brief, tools, work folder, 20 passes, practice set and stopping rules as the
+# Opus 5.5 Base runs; each model's highest reasoning setting; differences in docs/editor_differences.md) ----
+kill_usd: 350             # kill switch: the driver stops every API run once the shared ledger
+                          # (~/wsp-runs/api_spend.json, list prices below) reaches this
+backend: codex
+cli_bin: /opt/homebrew/bin/codex   # Codex CLI 0.172.0 (npm @openai/codex)
+cli:
+  model_context_window: 872000          # the model's max_context_window, so the 400k handoff above applies as for Opus
+  model_auto_compact_token_limit: 860000  # Codex's own compaction never fires before the driver's handoff
+  catalog_overrides: {tool_mode: default, shell_type: disabled, experimental_supported_tools: [], supports_search_tool: false, node_repl_disabled: true}
+  top: {approval_policy: never, sandbox_mode: read-only, web_search: disabled, project_doc_max_bytes: 0,
+        include_environment_context: false, include_permissions_instructions: false,
+        include_collaboration_mode_instructions: false, include_apps_instructions: false}
+  sections:
+    skills: {include_instructions: false}
+    agents: {enabled: false}
+    features: {shell_tool: false, unified_exec: false, view_image: false, image_generation: false, browser_use: false,
+               browser_use_external: false, computer_use: false, in_app_browser: false, multi_agent: false,
+               plugins: false, apps: false, sleep_tool: false, goals: false, skill_search: false, tool_suggest: false,
+               hooks: false, memories: false, code_mode_host: false, incremental_tools: false,
+               incremental_tools_legacy: false, tool_call_mcp_elicitation: false, deferred_tool_world_state: false,
+               workspace_dependencies: false, skill_mcp_dependency_install: false, remote_plugin: false}
+prices:   # USD per 1M tokens; openai.com/index/gpt-6-astra and aggregators (2026-11-27); requests over 272k input re-priced
+  long_above_input_tokens: 272000
+  standard: {input: 10.0, cached_input: 1.0, cache_write: 12.5, output: 50.0}
+  long: {input: 20.0, cached_input: 2.0, cache_write: 25.0, output: 75.0}

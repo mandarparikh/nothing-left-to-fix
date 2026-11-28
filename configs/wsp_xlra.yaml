@@ -1,0 +1,22 @@
+# XLRA add-on, option 3: one WSP run in XLRA's pilot-10 setup, leaks included.
+# Run with harness_xlra/driver.py (not harness/driver.py). Run name: wsp-xlra-1.
+# Sources: "pilot-10" = XLRA runs/pilot-10/config.json (commit a27fd4b); "ours" = this study's choice (2026-11-27).
+# Fixed in harness_xlra/ and so not set here: the prompt (XLRA a27fd4b prompt.txt), the sampling
+# (chat template with thinking; T 0.6, top_p 0.95, top_k 20, min_p 0, presence 0; at most 32,768 new tokens),
+# /work/eval_prompt_format.txt, no brief, no panel.
+passes: 20                # ours, as in our runs (pilot-10 itself had 10)
+model: models/qwen3.5-0.8b-post   # Qwen/Qwen3.5-0.8B @ 2fc0636 on code-wsp-vol, sha256 = XLRA's (src/modal_app.py::download_post)
+agent_model: claude-opus-5-5   # pilot-10 (and the same editor as our runs)
+effort: max               # pilot-10
+handoff_every: 40         # pilot-10
+max_context: 600000       # pilot-10
+max_turns: 1000           # pilot-10
+max_code_runs: 300        # pilot-10
+kernel_seconds: 900       # pilot-10
+kernel_memory_gb: 20      # pilot-10 (XLRA: Docker --memory 20g; here the kernel's address-space limit, as in our port)
+max_output_tokens: 128000 # pilot-10 (only used to word a cut-off note)
+gpu: H100                 # our port (XLRA: RTX 5090)
+gpu_memory: 0.45          # vLLM's share of the H100; engineering setting (XLRA: 0.62 of a 32 GB 5090), checked in the smoke test
+practice_volume_dir: /xlra/practice/final   # XLRA's practice set rebuilt with their prep_practice.py (src/xlra_practice.py)
+practice_files: [mbpp_practice.jsonl, apps_practice.jsonl]   # XLRA's /practice file names (named in their prompt)
+limit_release_minutes: 30 # our port: stop the sandbox during usage-limit waits longer than this (XLRA released only the GPU after gpu_idle_minutes 30)

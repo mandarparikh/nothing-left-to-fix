@@ -1,4 +1,4 @@
-# Pre-registered pass bars and comparison rules
+# Pass bars and comparison rules, fixed in advance
 
 Each set of rules below was fixed on the date given, before any of the results it applies to existed.
 

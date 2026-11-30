@@ -18,4 +18,4 @@ func_timeout: 30           # XLRA FUNC_TIMEOUT for the held-out test scripts
 think_caps:                # option 2c (ours): XLRA sampling + presence 1.5, no Codex stops
   cap4k: {think_tokens: 4096, answer_tokens: 2048}
   cap8k: {think_tokens: 8192, answer_tokens: 2048}
-comparison: {resamples: 10000, interval: 0.95}   # pre-registered rule (docs/preregistration.md)
+comparison: {resamples: 10000, interval: 0.95}   # rule fixed in advance (docs/comparison_rules.md)

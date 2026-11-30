@@ -8,7 +8,7 @@
     modal run src/eval.py::arm --name post --model /vol/models/qwen3.5-0.8b-post \
         --tokenizer /vol/models/qwen3.5-0.8b-post --decoding base      (XLRA add-on, option 2b)
 
-Settings come from configs/eval.yaml (the pre-registered values) and are saved beside each result.
+Settings come from configs/eval.yaml (the values fixed in advance) and are saved beside each result.
 Generated code runs only in `grade`, which has no secrets attached.
 Outputs: /vol/results/<name>/  and job markers in /vol/runs/eval_<name>/.
 """

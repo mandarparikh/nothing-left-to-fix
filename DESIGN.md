@@ -41,14 +41,14 @@ All choices were fixed on 2026-11-27, before the runs they apply to. Later chang
 **9. Stop sequences: `\ndef `, `\nclass `, `\nif `, `\nprint(`, `\n#`**
 - The standard Codex/HumanEval set ✅: easy to cite. A longer custom set needs justifying; using none leaves arm 2 with only the penalty.
 
-## Comparison rule (pre-registered)
+## Comparison rule (fixed in advance)
 
 **10. A difference is "real" only if its 95% paired bootstrap interval excludes 0**
 - The interval comes from resampling the 542 problems 10,000 times, comparing two arms on the same problems (paired). We report HumanEval+, MBPP+ and the two combined; the headline is the combined score.
 - Paired ✅: every arm sees the same problems, so pairing removes the "which problems" noise (about ±1.7 points).
 - A fixed threshold such as "+3 points" is arbitrary. An unpaired test is too weak at this sample size.
 - Planned comparisons: arm 4 vs 1, 4 vs 2, 4 vs 3, 3 vs 1, and 5 vs 3. No multiple-comparison correction; all intervals are shown.
-- The full pre-registered rules, including those for the two add-on comparisons, are in `docs/preregistration.md`.
+- The full rules, including those for the two add-on comparisons, and the dates they were fixed are in `docs/comparison_rules.md`.
 
 ## Arm 3: SFT
 

@@ -17,7 +17,7 @@ arms:
     stop: ["\ndef ", "\nclass ", "\nif ", "\nprint(", "\n#"]   # DESIGN #9
   # arms 3-5 (sft, wsp, sft_wsp) use the `base` decoding settings on their own weights
 
-comparison:                        # DESIGN #10, pre-registered in docs/preregistration.md
+comparison:                        # DESIGN #10, fixed in advance in docs/comparison_rules.md
   test: paired_bootstrap
   resamples: 10000
   interval: 0.95

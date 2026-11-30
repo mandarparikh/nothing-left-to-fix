@@ -27,14 +27,14 @@ Researcher. (arXiv link to be added)
 | 5 WSP on SFT | SFT seed 1 edited by the editor | plain sampling |
 
 Every design choice, with the options considered, is in [DESIGN.md](DESIGN.md). The comparison rules were fixed
-before any results: [docs/preregistration.md](docs/preregistration.md).
+before any results: [docs/comparison_rules.md](docs/comparison_rules.md).
 
 ## Repository layout
 
 ```
 DESIGN.md                    every design choice and the options considered
 docs/
-  preregistration.md         pre-registered pass bars and comparison rules, with dates
+  comparison_rules.md        pass bars and comparison rules, with the dates they were fixed
   editor_differences.md      how the GPT-6 Astra runs differ from the Opus 5.5 runs
 configs/                     all run settings (YAML)
   eval.yaml                  grading, arms 1-2 decoding, paired bootstrap
@@ -166,7 +166,7 @@ Our editing harness is adapted from [XLRA/weight-space-coding](https://github.co
 (commits [abeccb2](https://github.com/XLRA/weight-space-coding/tree/abeccb2e0266219e6915a43ae9f4b580a6661993) and,
 for the XLRA-setup run, [a27fd4b](https://github.com/XLRA/weight-space-coding/tree/a27fd4b094d5aaeb1509b1e64db978ee5d3a1c9b)),
 which has no licence, so its code is not included here. [harness/ATTRIBUTION.md](harness/ATTRIBUTION.md) documents
-every change we made to it. The harness will be added if its author grants permission.
+every change we made to it.
 
 Without it, the weight-editing runs can't be rerun from this repository. SFT, evaluation and grading, the
 weight-change analysis and the XLRA-settings comparison (given XLRA's public repository) can, with these inputs from

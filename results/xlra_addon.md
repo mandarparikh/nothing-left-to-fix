@@ -2,7 +2,7 @@
 
 Subject: Qwen/Qwen3.5-0.8B (post-trained) @ 2fc0636, weights sha256 identical to XLRA's.
 XLRA's final edit is not published, so it could not be graded. Pass@1 on the plus tests, %.
-Intervals: 95% bootstrap over problems (10,000 resamples). Paired differences use the pre-registered rule (docs/preregistration.md).
+Intervals: 95% bootstrap over problems (10,000 resamples). Paired differences use the comparison rule fixed in advance (docs/comparison_rules.md).
 
 ## Option 2: the unedited post-trained model
 
@@ -62,7 +62,7 @@ stop after the solution. Its own held-out check: +3.2 (SE 1.0). It reported that
 | Random edit | ours | cut | 19.15 | 25.37 | 23.49 |
 | | | raw | 4.21 | 7.65 | 6.61 |
 
-Paired differences (points, 95% CI, pre-registered rule):
+Paired differences (points, 95% CI, comparison rule fixed in advance):
 
 | Comparison | Grader | HumanEval+ | MBPP+ | Combined |
 |---|---|---|---|---|

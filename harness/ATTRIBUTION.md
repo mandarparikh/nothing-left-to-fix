@@ -6,8 +6,8 @@ which recreates Experiment 8 of Takehi, Teoh, Zhang and Khattab, "Sparks of Weig
 Programming" (2026). Credit for the method and the harness design goes to those authors.
 
 The upstream repository has **no LICENSE file**, so its code is under default copyright.
-The files copied or adapted from it are therefore **not included** in this repository; they will
-be added if the upstream author grants permission. This file documents every change made to them.
+The files copied or adapted from it are therefore **not included** in this repository. This file
+documents every change made to them.
 
 ## What is and is not in this folder
 

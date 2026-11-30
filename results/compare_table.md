@@ -8,4 +8,4 @@
 | wsp_sft2_random − sft_s1 | +0.37 [-0.00, +0.79] | -0.00 [-0.37, +0.40] | +0.11 [-0.18, +0.41] | +0.37 [-0.00, +0.79] | -0.00 [-0.37, +0.40] | +0.11 [-0.18, +0.41] |
 | wsp_sft2_revert − sft_s1 | +0.12 [-0.24, +0.55] | -0.32 [-0.82, +0.13] | -0.18 [-0.55, +0.17] | +0.12 [-0.24, +0.55] | -0.32 [-0.82, +0.16] | -0.18 [-0.57, +0.17] |
 
-* = 95% paired bootstrap interval excludes 0 (pre-registered rule). Source: code-wsp-vol:/results/compare_*.json
+* = 95% paired bootstrap interval excludes 0 (comparison rule fixed in advance). Source: code-wsp-vol:/results/compare_*.json
